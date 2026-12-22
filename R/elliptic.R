@@ -569,11 +569,14 @@ function (n)
     }
     if (n != round(n) || n < 2) 
         return(n)
-    tab <- primes(n)
+    tab <- primes(floor(sqrt(n)))
     fac <- numeric(0)
     while (length(tab <- tab[n%%tab == 0]) > 0) {
         n <- n/prod(tab)
         fac <- c(fac, tab)
+    }
+    if (n > 1) {
+        fac <- c(fac, n)
     }
     as.integer(sort(fac))
 }
@@ -1907,7 +1910,8 @@ function (n)
     if (length(n) > 1) {
         return(sapply(n, match.fun(sys.call()[[1]])))
     }
-    as.integer(n * prod(1 - 1/unique(factorize(n))))
+    p <- unique(factorize(n))
+    as.integer((n/prod(p)) * prod(p - 1))
 }
 "unimodular" <-
 function (n) 
